@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: mywebsite
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: mywebsite
+
+  template:
+    metadata:
+      labels:
+        app: mywebsite
+
+    spec:
+      containers:
+      - name: mywebsite
+        image: YOUR_DOCKERHUB_USERNAME/mywebsite
+        ports:
+        - containerPort: 80
